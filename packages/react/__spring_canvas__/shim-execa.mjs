@@ -1,0 +1,12 @@
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+const root = fileURLToPath(new URL('../../../', import.meta.url));
+const dir = `${root}packages/cli/node_modules/execa`;
+fs.mkdirSync(dir, { recursive: true });
+fs.writeFileSync(`${dir}/package.json`, JSON.stringify({ name: 'execa', version: '0.0.0-shim', type: 'module', main: 'index.js' }));
+fs.writeFileSync(`${dir}/index.js`, `import { createRequire } from 'node:module';
+const e = createRequire(${JSON.stringify(root + 'package.json')})('execa');
+export const execa = e;
+export default e;
+`);
+console.log('execa shim written');
