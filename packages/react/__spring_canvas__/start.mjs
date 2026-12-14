@@ -9,7 +9,7 @@ const app = fileURLToPath(new URL('../', import.meta.url));
 const child = spawn(process.execPath, [`${root}node_modules/storybook/dist/bin/dispatcher.js`, 'dev', '-p', String(SB), '--no-open', '--host', '127.0.0.1'], { cwd: app, stdio: 'inherit', env: process.env });
 child.on('exit', (c) => process.exit(c ?? 1));
 process.on('SIGTERM', () => { child.kill('SIGTERM'); process.exit(0); });
-const preferred = ['components-datatable-toolbar--default', 'components-button--default'];
+const preferred = ['components-datatable-basic--default', 'components-button--default'];
 let storyId = null;
 async function pickStory() {
   if (storyId) return storyId;
